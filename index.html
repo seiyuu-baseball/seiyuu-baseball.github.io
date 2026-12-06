@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2008年 球団史（スタメン） | 声優野球パ・リーグ！（アーカイブ）</title>
+<title>声優野球パ・リーグ！（アーカイブ） | SEIYUU-YAKYUU / VOICE ACTRESS BASEBALL (VAB)</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -21,162 +21,135 @@
   .header-inner {
     max-width: 960px;
     margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
   }
-  .site-title { font-size: 20px; font-weight: 700; }
+  .site-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
   .site-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
+    align-items: center;
     margin-top: 4px;
     font-size: 12px;
     color: #aab8d0;
+    letter-spacing: 0.5px;
   }
   .site-since { color: #c8a870; font-weight: 600; }
-  .back-link {
-    background: rgba(255,255,255,0.15);
-    color: #fff;
-    text-decoration: none;
-    border: 1px solid rgba(255,255,255,0.3);
-    padding: 6px 14px;
-    border-radius: 4px;
-    font-size: 13px;
-    white-space: nowrap;
-  }
-  .back-link:hover { background: rgba(255,255,255,0.25); }
 
   main {
     max-width: 960px;
     margin: 32px auto;
     padding: 0 20px;
   }
-  .card {
+  .section-card {
     background: #fff;
     border: 1px solid #dce1e8;
     border-radius: 8px;
     padding: 28px;
+    margin-bottom: 28px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.04);
   }
-  .page-heading {
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
     border-bottom: 2px solid #1b2a4a;
     padding-bottom: 10px;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
   }
-  .page-heading h1 { font-size: 22px; color: #1b2a4a; }
-  .page-heading p { font-size: 13px; color: #666; }
+  .section-header h2 { font-size: 20px; color: #1b2a4a; }
+  .section-header span { font-size: 13px; color: #666; }
 
-  /* 6球団切り替えボタン */
-  .team-filter {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 24px;
+  .year-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
   }
-  .team-btn {
+  .year-btn {
+    display: block;
+    text-decoration: none;
     background: #f8fafc;
     border: 1px solid #cbd5e1;
     color: #1b2a4a;
-    padding: 8px 14px;
+    padding: 12px 0;
     border-radius: 6px;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 600;
-    cursor: pointer;
+    text-align: center;
     transition: all 0.15s ease;
   }
-  .team-btn:hover { background: #e2e8f0; }
-  .team-btn.active {
+  .year-btn:hover {
     background: #1b2a4a;
     color: #fff;
     border-color: #1b2a4a;
+    transform: translateY(-1px);
   }
-
-  .team-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 16px;
+  .year-btn.ready {
+    border-color: #c8a870;
+    background: #fffdf8;
   }
-  .team-grid.single-view {
-    grid-template-columns: 1fr;
-    max-width: 520px;
+  .year-btn.ready:hover {
+    background: #1b2a4a;
+    color: #fff;
   }
-  .team-box {
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    padding: 16px;
-    background: #fafbfc;
-  }
-  .team-box.hidden { display: none; }
-  .team-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: #1b2a4a;
-    margin-bottom: 10px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid #dce1e8;
-    display: flex;
-    justify-content: space-between;
-  }
-  .rank-tag {
-    font-size: 12px;
-    color: #854d0e;
-    background: #fef9c3;
-    border: 1px solid #eab308;
-    padding: 1px 8px;
-    border-radius: 4px;
-  }
-  .player-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 6px 0;
-    border-bottom: 1px dashed #e2e8f0;
-    font-size: 13px;
-  }
-  .player-row:last-child { border-bottom: none; }
-  .order { color: #888; width: 22px; font-weight: 600; }
-  .va { font-weight: 600; color: #111; flex: 1; }
-  .model { color: #64748b; font-size: 12px; }
 </style>
 </head>
 <body>
 
 <header>
   <div class="header-inner">
-    <div>
-      <div class="site-title">声優野球パ・リーグ！（アーカイブ）</div>
-      <div class="site-meta">
-        <span>SEIYUU-YAKYUU / VOICE ACTRESS BASEBALL (VAB)</span>
-        <span>/</span>
-        <span class="site-since">since 2009.02.06</span>
-      </div>
+    <div class="site-title">声優野球パ・リーグ！（アーカイブ）</div>
+    <div class="site-meta">
+      <span>SEIYUU-YAKYUU / VOICE ACTRESS BASEBALL (VAB)</span>
+      <span>/</span>
+      <span class="site-since">since 2009.02.06</span>
     </div>
-    <a class="back-link" href="/">← トップへ戻る</a>
   </div>
 </header>
 
 <main>
-  <div class="card">
-    <div class="page-heading">
-      <h1>2008年 球団史（スタメン）</h1>
-      <p>パシフィック・リーグ 6球団 出し分け表示</p>
+  <div class="section-card">
+    <div class="section-header">
+      <h2>球団史</h2>
+      <span>2025 — 2001 年度別オーダー</span>
     </div>
+    <div id="historyGrid" class="year-grid"></div>
+  </div>
 
-    <div class="team-filter" role="tablist" aria-label="6球団切り替え">
-      <button class="team-btn active" data-team="all" onclick="filterTeam('all', this)">全6球団</button>
-      <button class="team-btn" data-team="seibu" onclick="filterTeam('seibu', this)">西武</button>
-      <button class="team-btn" data-team="orix" onclick="filterTeam('orix', this)">オリックス</button>
-      <button class="team-btn" data-team="fighters" onclick="filterTeam('fighters', this)">日ハム</button>
-      <button class="team-btn" data-team="marines" onclick="filterTeam('marines', this)">ロッテ</button>
-      <button class="team-btn" data-team="eagles" onclick="filterTeam('eagles', this)">楽天</button>
-      <button class="team-btn" data-team="hawks" onclick="filterTeam('hawks', this)">ソフトバンク</button>
+  <div class="section-card">
+    <div class="section-header">
+      <h2>ドラフト史</h2>
+      <span>2025 — 1981 年度別指名記録</span>
     </div>
+    <div id="draftGrid" class="year-grid"></div>
+  </div>
+</main>
 
-    <div id="teamGrid" class="team-grid">
-      <section class="team-box" data-team="seibu">
-        <div class="team-title"><span>埼玉西武ライオンズ</span><span class="rank-tag">1位</span></div>
-        <div class="player-row"><span class="order">1</span><span class="va">白石涼子</span><span class="model">片岡</span></div>
-        <div class="player-row"><span class="order">2</span><span class="va">井上麻里奈</span><span class="model">栗山</span></div>
-        <div class="player-row"><span class="order">3</span><span class="va">釘宮理恵</span><span class="model">中島</span></div>
-        <div class="player-row"><span class="order">
+<script>
+  const readyHistory = [2008];
+  const historyGrid = document.getElementById('historyGrid');
+  for (let y = 2025; y >= 2001; y--) {
+    const a = document.createElement('a');
+    const isReady = readyHistory.includes(y);
+    a.className = 'year-btn' + (isReady ? ' ready' : '');
+    a.textContent = y;
+    a.href = isReady ? `/history-${y}.html` : `#history-${y}`;
+    historyGrid.appendChild(a);
+  }
+
+  const readyDraft = [1998];
+  const draftGrid = document.getElementById('draftGrid');
+  for (let y = 2025; y >= 1981; y--) {
+    const a = document.createElement('a');
+    const isReady = readyDraft.includes(y);
+    a.className = 'year-btn' + (isReady ? ' ready' : '');
+    a.textContent = y;
+    a.href = isReady ? `/draft-${y}.html` : `#draft-${y}`;
+    draftGrid.appendChild(a);
+  }
+</script>
+</body>
+</html>
