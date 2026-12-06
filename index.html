@@ -113,10 +113,10 @@
 <main>
   <div class="section-card">
     <div class="section-header">
-      <h2>球団史</h2>
+      <h2>スタメン史</h2>
       <span>2025 — 2001 年度別オーダー</span>
     </div>
-    <div id="historyGrid" class="year-grid"></div>
+    <div id="stamenGrid" class="year-grid"></div>
   </div>
 
   <div class="section-card">
@@ -129,15 +129,15 @@
 </main>
 
 <script>
-  const readyHistory = [2008];
-  const historyGrid = document.getElementById('historyGrid');
+  const readyStamen = [2008];
+  const stamenGrid = document.getElementById('stamenGrid');
   for (let y = 2025; y >= 2001; y--) {
     const a = document.createElement('a');
-    const isReady = readyHistory.includes(y);
+    const isReady = readyStamen.includes(y);
     a.className = 'year-btn' + (isReady ? ' ready' : '');
     a.textContent = y;
-    a.href = isReady ? `/history-${y}.html` : `#history-${y}`;
-    historyGrid.appendChild(a);
+    a.href = isReady ? `/stamen-${y}.html` : `#stamen-${y}`;
+    stamenGrid.appendChild(a);
   }
 
   const readyDraft = [1998];
