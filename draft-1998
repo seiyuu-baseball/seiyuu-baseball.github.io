@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1998年 ドラフト史 | 声優野球パ・リーグ！（アーカイブ）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f4f6f9;
+    color: #222;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    background: #1b2a4a;
+    color: #fff;
+    padding: 20px 24px;
+    border-bottom: 4px solid #c8a870;
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .site-title { font-size: 20px; font-weight: 700; }
+  .site-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #aab8d0;
+  }
+  .site-since { color: #c8a870; font-weight: 600; }
+  .back-link {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .back-link:hover { background: rgba(255,255,255,0.25); }
+
+  main {
+    max-width: 960px;
+    margin: 32px auto;
+    padding: 0 20px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid #dce1e8;
+    border-radius: 8px;
+    padding: 28px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .page-heading {
+    border-bottom: 2px solid #1b2a4a;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  .page-heading h1 { font-size: 22px; color: #1b2a4a; }
+  .page-heading p { font-size: 13px; color: #666; }
+
+  .team-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .team-btn {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #1b2a4a;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .team-btn:hover { background: #e2e8f0; }
+  .team-btn.active {
+    background: #1b2a4a;
+    color: #fff;
+    border-color: #1b2a4a;
+  }
+
+  .draft-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .draft-table th {
+    background: #f1f5f9;
+    color: #334155;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 2px solid #cbd5e1;
+    font-size: 12px;
+  }
+  .draft-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  .note-red { color: #dc2626; font-size: 12px; font-weight: 600; }
+  .note-gray { color: #64748b; font-size: 12px; }
+  tr.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="site-title">声優野球パ・リーグ！（アーカイブ）</div>
+      <div class="site-meta">
+        <span>SEIYUU-YAKYUU / VOICE ACTRESS BASEBALL (VAB)</span>
+        <span>/</span>
+        <span class="site-since">since 2009.02.06</span>
+      </div>
+    </div>
+    <a class="back-link" href="/index.html">← トップへ戻る</a>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <div class="page-heading">
+      <h1>1998年 ドラフト史</h1>
+      <p>パシフィック・リーグ 6球団 指名記録 出し分け表示</p>
+    </div>
+
+    <div class="team-filter" role="tablist" aria-label="6球団切り替え">
+      <button class="team-btn active" data-team="all" onclick="filterDraftTeam('all', this)">全6球団</button>
+      <button class="team-btn" data-team="seibu" onclick="filterDraftTeam('seibu', this)">西武</button>
+      <button class="team-btn" data-team="fighters" onclick="filterDraftTeam('fighters', this)">日本ハム</button>
+      <button class="team-btn" data-team="orix" onclick="filterDraftTeam('orix', this)">オリックス</button>
+      <button class="team-btn" data-team="daiei" onclick="filterDraftTeam('daiei', this)">ダイエー</button>
+      <button class="team-btn" data-team="kintetsu" onclick="filterDraftTeam('kintetsu', this)">近鉄</button>
+      <button class="team-btn" data-team="marines" onclick="filterDraftTeam('marines', this)">ロッテ</button>
+    </div>
+
+    <table class="draft-table">
+      <thead>
+        <tr>
+          <th>順位</th>
+          <th>球団</th>
+          <th>声優</th>
+          <th>区分・出身</th>
+          <th>モデル選手</th>
+        </tr>
+      </thead>
+      <tbody id="draftBody">
+        <tr data-team="seibu"><td>1位入札</td><td>西武</td><td><strong>樋口 智恵子</strong></td><td>投 横浜高</td><td>松坂大輔</td></tr>
+        <tr data-team="daiei"><td>1位入札</td><td>ダイエー</td><td><strong>植田 佳奈</strong></td><td>投 PL学園高<br><span class="note-red">拒否→近畿大進学</span></td><td>新垣渚</td></tr>
+        <tr data-team="seibu"><td>1位確定</td><td>西武</td><td><strong>樋口 智恵子</strong></td><td>投手</td><td>松坂大輔</td></tr>
+        <tr data-team="daiei"><td>1位確定</td><td>ダイエー</td><td><strong>木村 はるか</strong></td><td>内野手 和光学園高<br><span class="note-gray">（外れ1位）</span></td><td>吉本亮</td></tr>
+        <tr data-team="seibu"><td>2位</td><td>西武</td><td><strong>小笠原 亜里沙</strong></td><td>内野手 横浜高</td><td>赤田（後藤）</td></tr>
+        <tr data-team="daiei"><td>2位</td><td>ダイエー</td><td><strong>時田 光</strong></td><td>投手 東北福祉大</td><td>松修康</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+  function filterDraftTeam(teamKey, btnEl) {
+    document.querySelectorAll('.team-btn').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+
+    document.querySelectorAll('#draftBody tr').forEach(row => {
+      row.classList.toggle('hidden', teamKey !== 'all' && row.dataset.team !== teamKey);
+    });
+  }
+</script>
+</body>
+</html>
