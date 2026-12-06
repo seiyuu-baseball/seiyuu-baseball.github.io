@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>声優野球パ・リーグ アーカイブ</title>
+<title>声優野球パ・リーグ！（アーカイブ） | SEIYUU-YAKYUU / VOICE ACTRESS BASEBALL (VAB)</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -33,9 +33,19 @@
     letter-spacing: 0.5px;
     cursor: pointer;
   }
-  .site-sub {
+  .site-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 4px;
     font-size: 12px;
     color: #aab8d0;
+    letter-spacing: 0.5px;
+  }
+  .site-since {
+    color: #c8a870;
+    font-weight: 600;
   }
   .back-btn {
     background: rgba(255,255,255,0.15);
@@ -46,6 +56,7 @@
     font-size: 13px;
     cursor: pointer;
     display: none;
+    flex-shrink: 0;
   }
   .back-btn:hover { background: rgba(255,255,255,0.25); }
 
@@ -207,8 +218,12 @@
 <header>
   <div class="header-inner">
     <div onclick="showTop()">
-      <div class="site-title">声優野球パ・リーグ</div>
-      <div class="site-sub">PACIFIC LEAGUE VOICE ACTRESS ARCHIVE</div>
+      <div class="site-title">声優野球パ・リーグ！（アーカイブ）</div>
+      <div class="site-meta">
+        <span>SEIYUU-YAKYUU / VOICE ACTRESS BASEBALL (VAB)</span>
+        <span>/</span>
+        <span class="site-since">since 2009.02.06</span>
+      </div>
     </div>
     <button id="backBtn" class="back-btn" onclick="showTop()">← トップへ戻る</button>
   </div>
@@ -240,34 +255,3 @@
       <div class="section-header">
         <h2 id="historyTitle">球団史</h2>
         <span>年度別順位・スターティングオーダー</span>
-      </div>
-      <div id="historyContent"></div>
-    </div>
-  </div>
-
-  <!-- ドラフト史 詳細ページ -->
-  <div id="draftView" class="view">
-    <div class="section-card">
-      <div class="section-header">
-        <h2 id="draftTitle">ドラフト史</h2>
-        <span>ドラフト会議 指名選手一覧</span>
-      </div>
-      <div id="draftContent"></div>
-    </div>
-  </div>
-</main>
-
-<script>
-  // 球団史ボタン生成 (2001 - 2025)
-  const historyGrid = document.getElementById('historyGrid');
-  for (let y = 2001; y <= 2025; y++) {
-    const btn = document.createElement('button');
-    btn.className = 'year-btn' + (y === 2008 ? ' has-sample' : '');
-    btn.textContent = y + '年';
-    btn.onclick = () => openHistory(y);
-    historyGrid.appendChild(btn);
-  }
-
-  // ドラフト史ボタン生成 (1981 - 2025)
-  const draftGrid = document.getElementById('draftGrid');
-  for
