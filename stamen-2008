@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2008年 スタメン史 | 声優野球パ・リーグ！（アーカイブ）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f4f6f9;
+    color: #222;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    background: #1b2a4a;
+    color: #fff;
+    padding: 20px 24px;
+    border-bottom: 4px solid #c8a870;
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .site-title { font-size: 20px; font-weight: 700; }
+  .site-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #aab8d0;
+  }
+  .site-since { color: #c8a870; font-weight: 600; }
+  .back-link {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .back-link:hover { background: rgba(255,255,255,0.25); }
+
+  main {
+    max-width: 960px;
+    margin: 32px auto;
+    padding: 0 20px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid #dce1e8;
+    border-radius: 8px;
+    padding: 28px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .page-heading {
+    border-bottom: 2px solid #1b2a4a;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  .page-heading h1 { font-size: 22px; color: #1b2a4a; }
+  .page-heading p { font-size: 13px; color: #666; }
+
+  .team-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .team-btn {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #1b2a4a;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .team-btn:hover { background: #e2e8f0; }
+  .team-btn.active {
+    background: #1b2a4a;
+    color: #fff;
+    border-color: #1b2a4a;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 16px;
+  }
+  .team-grid.single-view {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+  .team-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 16px;
+    background: #fafbfc;
+  }
+  .team-box.hidden { display: none; }
+  .team-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1b2a4a;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #dce1e8;
+    display: flex;
+    justify-content: space-between;
+  }
+  .rank-tag {
+    font-size: 12px;
+    color: #854d0e;
+    background: #fef9c3;
+    border: 1px solid #eab308;
+    padding: 1px 8px;
+    border-radius: 4px;
+  }
+  .player-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed #e2e8f0;
+    font-size: 13px;
+  }
+  .player-row:last-child { border-bottom: none; }
+  .order { color: #888; width: 22px; font-weight: 600; }
+  .va { font-weight: 600; color: #111; flex: 1; }
+  .model { color: #64748b; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="site-title">声優野球パ・リーグ！（アーカイブ）</div>
+      <div class="site-meta">
+        <span>SEIYUU-YAKYUU / VOICE ACTRESS BASEBALL (VAB)</span>
+        <span>/</span>
+        <span class="site-since">since 2009.02.06</span>
+      </div>
+    </div>
+    <a class="back-link" href="/index.html">← トップへ戻る</a>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <div class="page-heading">
+      <h1>2008年 スタメン史</h1>
+      <p>パシフィック・リーグ 6球団 出し分け表示</p>
+    </div>
+
+    <div class="team-filter" role="tablist" aria-label="6球団切り替え">
+      <button class="team-btn active" data-team="all" onclick="filterTeam('all', this)">全6球団</button>
+      <button class="team-btn" data-team="seibu" onclick="filterTeam('seibu', this)">西武</button>
+      <button class="team-btn" data-team="orix" onclick="filterTeam('orix', this)">オリックス</button>
+      <button class="team-btn" data-team="fighters" onclick="filterTeam('fighters', this)">日ハム</button>
+      <button class="team-btn" data-team="marines" onclick="filterTeam('marines', this)">ロッテ</button>
+      <button class="team-btn" data-team="eagles" onclick="filterTeam('eagles', this)">楽天</button>
+      <button class="team-btn" data-team="hawks" onclick="filterTeam('hawks', this)">ソフトバンク</button>
+    </div>
+
+    <div id="teamGrid" class="team-grid">
+      <section class="team-box" data-team="seibu">
+        <div class="team-title"><span>埼玉西武ライオンズ</span><span class="rank-tag">1位</span></div>
+        <div class="player-row"><span class="order">1</span><span class="va">白石涼子</span><span class="model">片岡</span></div>
+        <div class="player-row"><span class="order">2</span><span class="va">井上麻里奈</span><span class="model">栗山</span></div>
+        <div class="player-row"><span class="order">3</span><span class="va">釘宮理恵</span><span class="model">中島</span></div>
+        <div class="player-row"><span class="order">4</span><span class="va">折笠富美子</span><span class="model">ブラゼル</span></div>
+        <div class="player-row"><span class="order">5</span><span class="va">櫻井浩美</span><span class="model">G.G.佐藤</span></div>
+      </section>
+
+      <section class="team-box" data-team="orix">
+        <div class="team-title"><span>オリックス・バファローズ</span><span class="rank-tag">2位</span></div>
+        <div class="player-row"><span class="order">1</span><span class="va">真堂圭</span><span class="model">坂口</span></div>
+        <div class="player-row"><span class="order">2</span><span class="va">鈴木真仁</span><span class="model">村松</span></div>
+        <div class="player-row"><span class="order">3</span><span class="va">斎賀みつき</span><span class="model">カブレラ</span></div>
+        <div class="player-row"><span class="order">4</span><span class="va">喜多村英梨</span><span class="model">ローズ</span></div>
+        <div class="player-row"><span class="order">5</span><span class="va">大本眞基子</span><span class="model">北川</span></div>
+      </section>
+
+      <section class="team-box" data-team="fighters">
+        <div class="team-title"><span>北海道日本ハムファイターズ</span><span class="rank-tag">3位</span></div>
+        <div class="player-row"><span class="order">1</span><span class="va">森永理科</span><span class="model">森本</span></div>
+        <div class="player-row"><span class="order">2</span><span class="va">長谷川明子</span><span class="model">工藤</span></div>
+        <div class="player-row"><span class="order">3</span><span class="va">佐藤利奈</span><span class="model">田中賢</span></div>
+        <div class="player-row"><span class="order">4</span><span class="va">朴璐美</span><span class="model">稲葉</span></div>
+        <div class="player-row"><span class="order">5</span><span class="va">水沢史絵</span><span class="model">スレッジ</span></div>
+      </section>
+
+      <section class="team-box" data-team="marines">
+        <div class="team-title"><span>千葉ロッテマリーンズ</span><span class="rank-tag">4位</span></div>
+        <div class="player-row"><span class="order">1</span><span class="va">（準備中）</span><span class="model">西岡</span></div>
+        <div class="player-row"><span class="order">2</span><span class="va">（準備中）</span><span class="model">大松</span></div>
+        <div class="player-row"><span class="order">3</span><span class="va">（準備中）</span><span class="model">サブロー</span></div>
+        <div class="player-row"><span class="order">4</span><span class="va">（準備中）</span><span class="model">オーティズ</span></div>
+        <div class="player-row"><span class="order">5</span><span class="va">（準備中）</span><span class="model">里崎</span></div>
+      </section>
+
+      <section class="team-box" data-team="eagles">
+        <div class="team-title"><span>東北楽天ゴールデンイーグルス</span><span class="rank-tag">5位</span></div>
+        <div class="player-row"><span class="order">1</span><span class="va">（準備中）</span><span class="model">聖澤／鉄平</span></div>
+        <div class="player-row"><span class="order">2</span><span class="va">（準備中）</span><span class="model">高須</span></div>
+        <div class="player-row"><span class="order">3</span><span class="va">（準備中）</span><span class="model">山崎武</span></div>
+        <div class="player-row"><span class="order">4</span><span class="va">（準備中）</span><span class="model">リック</span></div>
+        <div class="player-row"><span class="order">5</span><span class="va">（準備中）</span><span class="model">嶋</span></div>
+      </section>
+
+      <section class="team-box" data-team="hawks">
+        <div class="team-title"><span>福岡ソフトバンクホークス</span><span class="rank-tag">6位</span></div>
+        <div class="player-row"><span class="order">1</span><span class="va">（準備中）</span><span class="model">本多</span></div>
+        <div class="player-row"><span class="order">2</span><span class="va">（準備中）</span><span class="model">川﨑</span></div>
+        <div class="player-row"><span class="order">3</span><span class="va">（準備中）</span><span class="model">松中</span></div>
+        <div class="player-row"><span class="order">4</span><span class="va">（準備中）</span><span class="model">小久保</span></div>
+        <div class="player-row"><span class="order">5</span><span class="va">（準備中）</span><span class="model">多村</span></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+  function filterTeam(teamKey, btnEl) {
+    document.querySelectorAll('.team-btn').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+
+    const grid = document.getElementById('teamGrid');
+    const boxes = document.querySelectorAll('.team-box');
+
+    if (teamKey === 'all') {
+      grid.classList.remove('single-view');
+      boxes.forEach(box => box.classList.remove('hidden'));
+    } else {
+      grid.classList.add('single-view');
+      boxes.forEach(box => {
+        box.classList.toggle('hidden', box.dataset.team !== teamKey);
+      });
+    }
+  }
+</script>
+</body>
+</html>
