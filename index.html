@@ -93,19 +93,19 @@
     color: #666;
   }
 
-  /* 年度ボタンのグリッド */
+  /* 年度ボタンの5列グリッド */
   .year-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    grid-template-columns: repeat(5, 1fr);
     gap: 10px;
   }
   .year-btn {
     background: #f8fafc;
     border: 1px solid #cbd5e1;
     color: #1b2a4a;
-    padding: 10px 0;
+    padding: 12px 0;
     border-radius: 6px;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -235,23 +235,11 @@
     <div class="section-card">
       <div class="section-header">
         <h2>球団史</h2>
-        <span>2001 — 2025 年度別成績・オーダー</span>
+        <span>2025 — 2001 年度別成績・オーダー</span>
       </div>
       <div id="historyGrid" class="year-grid"></div>
     </div>
 
     <div class="section-card">
       <div class="section-header">
-        <h2>ドラフト史</h2>
-        <span>1981 — 2025 年度別指名記録</span>
-      </div>
-      <div id="draftGrid" class="year-grid"></div>
-    </div>
-  </div>
-
-  <!-- 球団史 詳細ページ -->
-  <div id="historyView" class="view">
-    <div class="section-card">
-      <div class="section-header">
-        <h2 id="historyTitle">球団史</h2>
-        <span>年度別順位・スターティングオーダー</span>
+        <h2>
