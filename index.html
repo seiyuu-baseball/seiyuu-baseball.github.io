@@ -242,4 +242,182 @@
 
     <div class="section-card">
       <div class="section-header">
-        <h2>
+        <h2>ドラフト史</h2>
+        <span>2025 — 1981 年度別指名記録</span>
+      </div>
+      <div id="draftGrid" class="year-grid"></div>
+    </div>
+  </div>
+
+  <!-- 球団史 詳細ページ -->
+  <div id="historyView" class="view">
+    <div class="section-card">
+      <div class="section-header">
+        <h2 id="historyTitle">球団史</h2>
+        <span>年度別順位・スターティングオーダー</span>
+      </div>
+      <div id="historyContent"></div>
+    </div>
+  </div>
+
+  <!-- ドラフト史 詳細ページ -->
+  <div id="draftView" class="view">
+    <div class="section-card">
+      <div class="section-header">
+        <h2 id="draftTitle">ドラフト史</h2>
+        <span>ドラフト会議 指名選手一覧</span>
+      </div>
+      <div id="draftContent"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+  // 球団史ボタン生成 (2025 -> 2001 降順・5列)
+  const historyGrid = document.getElementById('historyGrid');
+  for (let y = 2025; y >= 2001; y--) {
+    const btn = document.createElement('button');
+    btn.className = 'year-btn' + (y === 2008 ? ' has-sample' : '');
+    btn.textContent = y;
+    btn.onclick = () => openHistory(y);
+    historyGrid.appendChild(btn);
+  }
+
+  // ドラフト史ボタン生成 (2025 -> 1981 降順・5列)
+  const draftGrid = document.getElementById('draftGrid');
+  for (let y = 2025; y >= 1981; y--) {
+    const btn = document.createElement('button');
+    btn.className = 'year-btn' + (y === 1998 ? ' has-sample' : '');
+    btn.textContent = y;
+    btn.onclick = () => openDraft(y);
+    draftGrid.appendChild(btn);
+  }
+
+  function switchView(viewId) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById(viewId).classList.add('active');
+    document.getElementById('backBtn').style.display = (viewId === 'topView') ? 'none' : 'inline-block';
+    window.scrollTo(0, 0);
+  }
+
+  function showTop() {
+    switchView('topView');
+  }
+
+  function openHistory(year) {
+    document.getElementById('historyTitle').textContent = `球団史（${year}年）`;
+    const container = document.getElementById('historyContent');
+
+    if (year === 2008) {
+      container.innerHTML = `
+        <div class="rank-list">
+          <span class="rank-badge first">1位 西武</span>
+          <span class="rank-badge">2位 オリックス</span>
+          <span class="rank-badge">3位 日ハム</span>
+          <span class="rank-badge">4位 ロッテ</span>
+          <span class="rank-badge">5位 楽天</span>
+          <span class="rank-badge">6位 SB</span>
+        </div>
+        <div class="season-grid">
+          <div class="team-box">
+            <div class="team-name">埼玉西武ライオンズ</div>
+            <div class="player-row"><span class="batting-order">1</span><span class="va-name">白石涼子</span><span class="model-player">片岡</span></div>
+            <div class="player-row"><span class="batting-order">2</span><span class="va-name">井上麻里奈</span><span class="model-player">栗山</span></div>
+            <div class="player-row"><span class="batting-order">3</span><span class="va-name">釘宮理恵</span><span class="model-player">中島</span></div>
+            <div class="player-row"><span class="batting-order">4</span><span class="va-name">折笠富美子</span><span class="model-player">ブラゼル</span></div>
+            <div class="player-row"><span class="batting-order">5</span><span class="va-name">櫻井浩美</span><span class="model-player">G.G.佐藤</span></div>
+          </div>
+          <div class="team-box">
+            <div class="team-name">オリックス・バファローズ</div>
+            <div class="player-row"><span class="batting-order">1</span><span class="va-name">真堂圭</span><span class="model-player">坂口</span></div>
+            <div class="player-row"><span class="batting-order">2</span><span class="va-name">鈴木真仁</span><span class="model-player">村松</span></div>
+            <div class="player-row"><span class="batting-order">3</span><span class="va-name">斎賀みつき</span><span class="model-player">カブレラ</span></div>
+            <div class="player-row"><span class="batting-order">4</span><span class="va-name">喜多村英梨</span><span class="model-player">ローズ</span></div>
+            <div class="player-row"><span class="batting-order">5</span><span class="va-name">大本眞基子</span><span class="model-player">北川</span></div>
+          </div>
+          <div class="team-box">
+            <div class="team-name">北海道日本ハム</div>
+            <div class="player-row"><span class="batting-order">1</span><span class="va-name">森永理科</span><span class="model-player">森本</span></div>
+            <div class="player-row"><span class="batting-order">2</span><span class="va-name">長谷川明子</span><span class="model-player">工藤</span></div>
+            <div class="player-row"><span class="batting-order">3</span><span class="va-name">佐藤利奈</span><span class="model-player">田中賢</span></div>
+            <div class="player-row"><span class="batting-order">4</span><span class="va-name">朴璐美</span><span class="model-player">稲葉</span></div>
+            <div class="player-row"><span class="batting-order">5</span><span class="va-name">水沢史絵</span><span class="model-player">スレッジ</span></div>
+          </div>
+        </div>
+      `;
+    } else {
+      container.innerHTML = `<div class="empty-notice">${year}年の球団史データは準備中です。（※2008年のみサンプル表示中）</div>`;
+    }
+    switchView('historyView');
+  }
+
+  function openDraft(year) {
+    document.getElementById('draftTitle').textContent = `ドラフト史（${year}年）`;
+    const container = document.getElementById('draftContent');
+
+    if (year === 1998) {
+      container.innerHTML = `
+        <table class="draft-table">
+          <thead>
+            <tr>
+              <th>順位</th>
+              <th>球団</th>
+              <th>声優</th>
+              <th>区分・出身</th>
+              <th>モデル選手</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1位入札</td>
+              <td>西武</td>
+              <td><strong>樋口 智恵子</strong></td>
+              <td>投 横浜高</td>
+              <td>松坂大輔</td>
+            </tr>
+            <tr>
+              <td>1位入札</td>
+              <td>ダイエー</td>
+              <td><strong>植田 佳奈</strong></td>
+              <td>投 PL学園高<br><span class="note-red">拒否→近畿大進学</span></td>
+              <td>新垣渚</td>
+            </tr>
+            <tr>
+              <td>1位確定</td>
+              <td>西武</td>
+              <td><strong>樋口 智恵子</strong></td>
+              <td>投手</td>
+              <td>松坂大輔</td>
+            </tr>
+            <tr>
+              <td>1位確定</td>
+              <td>ダイエー</td>
+              <td><strong>木村 はるか</strong></td>
+              <td>内野手 和光学園高<br><span class="note-gray">（外れ1位）</span></td>
+              <td>吉本亮</td>
+            </tr>
+            <tr>
+              <td>2位</td>
+              <td>西武</td>
+              <td><strong>小笠原 亜里沙</strong></td>
+              <td>内野手 横浜高</td>
+              <td>赤田（後藤）</td>
+            </tr>
+            <tr>
+              <td>2位</td>
+              <td>ダイエー</td>
+              <td><strong>時田 光</strong></td>
+              <td>投手 東北福祉大</td>
+              <td>松修康</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+    } else {
+      container.innerHTML = `<div class="empty-notice">${year}年のドラフトデータは準備中です。（※1998年のみサンプル表示中）</div>`;
+    }
+    switchView('draftView');
+  }
+</script>
+</body>
+</html>
